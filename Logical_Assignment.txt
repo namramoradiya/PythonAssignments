@@ -1,0 +1,315 @@
+//----------------------------------------------Q1------------------------------------
+
+let odd:number[]=[];
+let even:number[]=[];
+
+for(let i=0;i<=100;i++) 
+{
+    if(i%2==0)
+    {
+        even.push(i);
+    }
+    else
+    {
+        odd.push(i);
+    }
+}
+
+console.log("Odd Numbers: ", odd);
+console.log("Even Numbers: ", even);
+
+//----------------------------------------------Q1------------------------------------
+
+//----------------------------------------------Q2------------------------------------
+
+var n=5-1;
+for(let i=n;i>=0;i--)
+{
+    let row = "";
+    for(let j=0;j<((n+1)*2)-1;j++)
+    {
+        if(i==j)
+        row+="*";
+
+        else if((n-i)+n>=j && i!=n && j>i)
+        row+="*";
+
+        else 
+        row+=" ";
+    }
+    console.log(row);
+}
+
+
+var number=5;
+
+for(let i=5;i>0;i--)
+{
+    let row="";
+    for(let j=1;j<=i;j++)
+    {
+        row+="*";
+    }
+    console.log(row);
+}
+
+let no=5;
+
+for(let i=1;i<=no;i++)
+{
+    let row="";
+    for(let j=1;j<=i;j++)
+    {
+        row+="*";
+    }
+    console.log(row);
+}
+
+
+
+
+
+
+//----------------------------------------------Q2------------------------------------
+
+//----------------------------------------------Q3------------------------------------
+
+let nums:number[]=[2];
+
+
+for(let i=1;i<=10;i++)
+{
+    if(isPrime(i) && i>2)
+    {
+        nums.push(i);
+    }
+}
+
+console.log("Prime Numbers between 1 to 10 are: ", nums);
+
+function isPrime(num:number):boolean
+{
+    for(let i=2;i<=Math.sqrt(num);i++)
+    {
+        if(num%i==0)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+//----------------------------------------------Q3------------------------------------
+
+//----------------------------------------------Q4------------------------------------
+function isPalindrome(num:number):boolean
+{
+    let str=num.toString();
+    let reversedStr=str.split('').reverse().join('');
+    return str===reversedStr;
+}
+
+console.log(isPalindrome(121)); // true
+console.log(isPalindrome(123)); // false
+//----------------------------------------------Q4------------------------------------
+
+//----------------------------------Q5-------------------------------------------------
+let num:number=5;
+let factorial=1;
+for(let i=1;i<=num;i++)
+{
+    factorial*=i;
+}
+console.log("Factorial of",num,"is",factorial);
+
+//----------------------------------Q5-------------------------------------
+
+
+
+
+//--------------------------------------------------Q6----------------------------
+
+let ch:string='N';
+console.log("The ASCII value of",ch,"is",ch.charCodeAt(0));
+
+// --------------------------------------------------Q6----------------------------
+
+
+// --------------------------------------------------Q7
+
+const matrixA: number[][] = [
+  [1, 2],
+  [3, 4]
+];
+
+const matrixB : number[][] = [
+  [5, 6],
+  [7, 8]
+];
+
+function addMatrices(a: number[][], b: number[][]): number[][] {
+  let result: number[][] = [];
+  for (let i = 0; i < a.length; i++) {
+    result[i] = [];
+    for (let j = 0; j < a[0].length; j++) {
+      result[i][j] = a[i][j] + b[i][j];
+    }
+  }
+  return result;
+}
+
+
+function subtractMatrices(a: number[][], b: number[][]): number[][] {
+  let result: number[][] = [];
+  for (let i = 0; i < a.length; i++) {
+    result[i] = []; 
+    for (let j = 0; j < a[0].length; j++) {
+      result[i][j] = a[i][j] - b[i][j];
+    }
+  }
+  return result;
+}
+
+console.table(addMatrices(matrixA, matrixB));
+console.table(subtractMatrices(matrixA, matrixB));
+
+//--------------------------------------------------------------- Q7-------------------------
+
+
+
+// --------------------------------------------------Q8------------------------------------
+
+let str:string="Hello";
+
+function findMaximumOccurringChar(str:string):string
+{
+    let charCount: {[key: string]: number} = {};
+    for (let char of str) {
+        charCount[char] = (charCount[char] || 0) + 1;
+    }
+    let maxChar = '';
+    let maxCount = 0;
+    for (let char in charCount) {
+        if (charCount[char] > maxCount) {
+            maxCount = charCount[char];
+            maxChar = char;
+        }
+    }
+    return maxChar;
+}
+
+console.log("Maximum occurring character is:",findMaximumOccurringChar(str));
+
+
+//------------------------------------------------- Q8-------------------------
+
+
+// --------------------------------------------------Q9---------------
+
+let myDict: {[key: string]: number} = {
+    'Ashwin': 100, 'rakesh': 9,
+        'Ravindra': 25, 'yash': 200, 'sai': 32
+};
+
+
+
+let sortedKeys = Object.keys(myDict).sort();
+let sortedDict: {[key: string]: number} = {};
+for (let key of sortedKeys) {
+    sortedDict[key] = myDict[key];
+}
+console.log("Dictionary sorted by keys in Ascending order:", sortedDict);
+
+// --------------------------------------------------Q9--------------------------
+
+
+
+// --------------------------------------------------Q10--------------------------
+
+var numbers:number[]=[10,20,30,40,50];
+var search=30;
+function linearSearch(arr:number[],target:number):number
+{
+    for(let i=0;i<arr.length;i++)
+    {
+        if(arr[i]===target)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+var result=linearSearch(numbers,search);
+if(result!==-1)
+{
+    console.log("Element found at index:",result);
+}
+else
+{
+    console.log("Element not found in the array");
+}
+
+// --------------------------------------------------Q10---------------------------------
+
+
+// --------------------------------------------------Q11-----------------------------------
+
+let arr: number[] = [64, 34, 25, 12, 22, 11, 90];
+
+function insertionSort(arr: number[]): number[] {
+    let n = arr.length;
+
+    for (let i = 0; i < n - 1; i++) {
+        for (let j = i + 1; j > 0; j--) {
+            if (arr[j] < arr[j - 1]) {
+                let temp = arr[j];
+                arr[j] = arr[j - 1];
+                arr[j - 1] = temp;
+            }
+        }
+    }
+
+    return arr;
+}
+
+console.log("Sorted array is:", insertionSort(arr));
+// --------------------------------------------------Q11---------------------------------------
+
+
+
+// --------------------------------------------------Q12--------------------------
+
+//reverse a linked list
+class ListNode {
+    value: number
+    next: ListNode | null
+    constructor(value: number) {
+        this.value = value
+        this.next = null
+    }
+}
+function reverseLinkedList(head: ListNode | null): ListNode | null {
+    let prev: ListNode | null = null;
+    let current: ListNode | null = head;
+    let next: ListNode | null = null;
+    while (current !== null) {
+        next = current.next;
+        current.next = prev;
+        prev = current;
+        current = next;
+    }
+    return prev;
+}
+// Example usage:
+let head: ListNode = new ListNode(1);
+head.next = new ListNode(2);
+head.next.next = new ListNode(3);
+head.next.next.next = new ListNode(4);
+head.next.next.next.next = new ListNode(5);
+let reversedHead: ListNode | null = reverseLinkedList(head);
+console.log("Reversed Linked List:");
+while (reversedHead !== null) {
+    console.log(reversedHead.value);
+    reversedHead = reversedHead.next;
+}
+// --------------------------------------------------Q12-------------------------------------------
